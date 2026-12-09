@@ -13,6 +13,7 @@ The extensions listed here are considered **unstable** and are under active deve
 
 - [DewpointCalculator](unstable/DewpointCalculator/README.md): calculates and injects dewpoint into every device message that contains both temperature and humidity.
 - [desired_state_retry](unstable/desired_state_retry/README.md): retries verifiable device `/set` commands until the requested state is observed or the retry budget is exhausted.
+- [hue_entertainment_bridge](unstable/hue_entertainment_bridge/README.md): lets Hue lights paired with Zigbee2MQTT be streamed to like through a Hue bridge, for light sync to music (Music Assistant's Hue Lights Sync, through the `hue-entertainment` library).
 - [miboxer-fut089z/controls-exposer](unstable/miboxer-fut089z/README.md): exposes the controls of MiBoxer FUT089Z remotes, which only emit group commands not supported by zigbee-herdsman-converters.
 - [mcp-server](unstable/mcp-server/README.md): a Model Context Protocol server that lets AI tools (Claude, Cursor, etc.) interact with your Zigbee network programmatically.
 - [networkmap_fast](unstable/networkmap_fast/README.md): faster network map scan: routers are read two at a time and routers that did not answer last time are scanned last with a single attempt; also serves the normal `networkmap` topic so the frontend's Network page uses it.
