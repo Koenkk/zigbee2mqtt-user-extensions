@@ -12,3 +12,5 @@ Effectively, this extension makes it possible to use the buttons, brightness sli
 The controls will automatically show up in Home Assistant as triggers and sensors and you can use them in Automations etc.
 
 Any MQTT capable platform is supported btw (but auto discovery has only be implemented for Home Assistant for now).
+
+The discovery payloads use the configured Zigbee2MQTT MQTT base topic for control messages.

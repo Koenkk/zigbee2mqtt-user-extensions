@@ -28,6 +28,9 @@ class MiboxerFut089zControlsExposer {
     _setupDeviceDiscovery(device) {
         const ieeeAddr = device.zh._ieeeAddr;
         const { vendor, model, description } = device.definition;
+        const baseTopic = this.settings.get().mqtt.base_topic;
+        // Zigbee2MQTT accepts the discovery base as an option in newer versions, and as the fourth argument in older versions.
+        const discoveryOptions = {baseTopic: DISCOVERY_PREFIX};
     
         // Set up discovery for the buttons:
         for (const buttonType of ['on', 'off']) {
@@ -35,7 +38,7 @@ class MiboxerFut089zControlsExposer {
                 const discoveryTopic = `device_automation/${ieeeAddr}_zone_${zone}_button_${buttonType}/config`;
                 const discoveryPayloadObject = {
                     "automation_type": "trigger",
-                    "topic": `zigbee2mqtt/${ieeeAddr}/action`,
+                    "topic": `${baseTopic}/${ieeeAddr}/action`,
                     "type": "button_short_press",
                     "subtype": `button_group_${zone}_${buttonType}`,
                     "payload": `button_group_${zone}_${buttonType}`,
@@ -53,7 +56,7 @@ class MiboxerFut089zControlsExposer {
                     "platform": "mqtt",
                 };
                 const discoveryPayload = JSON.stringify(discoveryPayloadObject);
-                this.mqtt.publish(discoveryTopic, discoveryPayload, {}, DISCOVERY_PREFIX); // Register the controls of the device in Home Assistant
+                this.mqtt.publish(discoveryTopic, discoveryPayload, discoveryOptions, DISCOVERY_PREFIX); // Register the controls of the device in Home Assistant
             }
         }
         
@@ -61,7 +64,7 @@ class MiboxerFut089zControlsExposer {
         const brightnessDiscoveryTopic = `sensor/${ieeeAddr}_brightness/config`;
         const brightnessDiscoveryPayloadObject = {
             "name": "Brightness",
-            "state_topic": `zigbee2mqtt/${ieeeAddr}/brightness`,
+            "state_topic": `${baseTopic}/${ieeeAddr}/brightness`,
             "unit_of_measurement": "%",
             "value_template": "{{ ((value_json.brightness-2)/252*100) | round(0) | int }}",
             "device": {
@@ -78,13 +81,13 @@ class MiboxerFut089zControlsExposer {
             "platform": "mqtt",
         };
         const brightnessDiscoveryPayload = JSON.stringify(brightnessDiscoveryPayloadObject);
-        this.mqtt.publish(brightnessDiscoveryTopic, brightnessDiscoveryPayload, {}, DISCOVERY_PREFIX); // Register the brightness control of the device in Home Assistant
+        this.mqtt.publish(brightnessDiscoveryTopic, brightnessDiscoveryPayload, discoveryOptions, DISCOVERY_PREFIX); // Register the brightness control of the device in Home Assistant
         
         // Set up discovery for the color temperature slider:
         const colorTempDiscoveryTopic = `sensor/${ieeeAddr}_color_temp/config`;
         const colorTempDiscoveryPayloadObject = {
             "name": "Color Temperature",
-            "state_topic": `zigbee2mqtt/${ieeeAddr}/color_temp`,
+            "state_topic": `${baseTopic}/${ieeeAddr}/color_temp`,
             "unit_of_measurement": "mireds",
             "value_template": "{{ value_json.colortemp }}",
             "device": {
@@ -101,13 +104,13 @@ class MiboxerFut089zControlsExposer {
             "platform": "mqtt",
         };
         const colorTempDiscoveryPayload = JSON.stringify(colorTempDiscoveryPayloadObject);
-        this.mqtt.publish(colorTempDiscoveryTopic, colorTempDiscoveryPayload, {}, DISCOVERY_PREFIX); // Register the color temperature control of the device in Home Assistant
+        this.mqtt.publish(colorTempDiscoveryTopic, colorTempDiscoveryPayload, discoveryOptions, DISCOVERY_PREFIX); // Register the color temperature control of the device in Home Assistant
         
         // Set up discovery for the brightness color wheel and R, G, B, W controls:
         const colorDiscoveryTopic = `sensor/${ieeeAddr}_rgb/config`;
         const colorDiscoveryPayloadObject = {
             "name": "Color",
-            "state_topic": `zigbee2mqtt/${ieeeAddr}/rgb`,
+            "state_topic": `${baseTopic}/${ieeeAddr}/rgb`,
             "unit_of_measurement": "rgb",
             "value_template": "{{ value_json.rgb }}",
             "device": {
@@ -124,7 +127,7 @@ class MiboxerFut089zControlsExposer {
             "platform": "mqtt",
         };
         const colorDiscoveryPayload = JSON.stringify(colorDiscoveryPayloadObject);
-        this.mqtt.publish(colorDiscoveryTopic, colorDiscoveryPayload, {}, DISCOVERY_PREFIX); // Register the color temperature control of the device in Home Assistant
+        this.mqtt.publish(colorDiscoveryTopic, colorDiscoveryPayload, discoveryOptions, DISCOVERY_PREFIX); // Register the color temperature control of the device in Home Assistant
     }
     
     _deviceIsSupportedRemote(device) {
